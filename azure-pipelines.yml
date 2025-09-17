@@ -5,7 +5,6 @@ pool:
   name: 'ranjana_devpool'
 
 steps:
-  - task:
 - task: AzureCLI@2
   inputs:
     azureSubscription: 'sc_ranjana'
