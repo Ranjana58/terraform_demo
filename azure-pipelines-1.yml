@@ -14,6 +14,10 @@ variables:
   stateKey: 'identity-check.tfstate'
 
 steps:
+- task: TerraformInstaller@1
+  inputs:
+    terraformVersion: 'latest'
+
 - task: UseTerraform@0
   inputs:
     terraformVersion: $(terraformVersion)
