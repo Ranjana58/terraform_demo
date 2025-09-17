@@ -1,7 +1,7 @@
 #!/bin/bash
 
 RESOURCE_GROUP_NAME=terraform-state-rg
-STAGE_SA_ACCOUNT=tfstagebackend2025ranjana
+STAGE_SA_ACCOUNT=tfstagebackend2025ranjana2
 DEV_SA_ACCOUNT=tfdevbackend2025ranjana
 CONTAINER_NAME=tfstate
 
