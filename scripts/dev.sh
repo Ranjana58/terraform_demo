@@ -9,10 +9,10 @@ CONTAINER_NAME=tfstate
 az group create --name $RESOURCE_GROUP_NAME --location eastus
 
 # Create storage account for staging environment
-az storage account create --resource-group $RESOURCE_GROUP_NAME --name $STAGE_SA_ACCOUNT --sku Standard_LRS --encryption-services "blob"
+az storage account create --resource-group $RESOURCE_GROUP_NAME --name $STAGE_SA_ACCOUNT --sku Standard_LRS --encryption-services "blob" --location eastus
 
 # Create storage account for dev environment
-az storage account create --resource-group $RESOURCE_GROUP_NAME --name $DEV_SA_ACCOUNT --sku Standard_LRS --encryption-services "blob"
+az storage account create --resource-group $RESOURCE_GROUP_NAME --name $DEV_SA_ACCOUNT --sku Standard_LRS --encryption-services "blob" --location eastus
 
 
 # Create blob container for staging environment
