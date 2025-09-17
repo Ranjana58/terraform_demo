@@ -3,6 +3,12 @@ resource "azurerm_resource_group" "rg1" {
   location = var.location
 }
 
+data "azurerm_client_config" "current" {}
+
+output "identity_used" {
+  value = data.azurerm_client_config.current.client_id
+}
+
 module "ServicePrincipal" {
   source                 = "../modules/ServicePrincipal"
   service_principal_name = var.service_principal_name
