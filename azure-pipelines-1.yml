@@ -1,38 +1,75 @@
 trigger:
-  branches:
-    include:
-      - main
+ branches:
+   include:
+     - main
+     - feature/*
+ paths:
+   include:
+     - azure-pipelines.yaml
 
 pool:
-  vmImage: 'ubuntu-latest'
+  name: 'default'
 
-variables:
-  terraformVersion: '1.5.7'
-  backendResourceGroup: 'terraform-state-rg'
-  storageAccountName: 'tfdevbackend2025ranjana'
-  containerName: 'tfstate'
-  stateKey: 'identity-check.tfstate'
+stages:
+  - stage: tf_validate
+    jobs:
+      - job: tf_validate
+        steps:
+        - task: TerraformInstaller@1
+          inputs:
+            terraformVersion: 'latest'
+        - task: TerraformTask@5
+          inputs:
+            provider: 'azurerm'
+            command: 'init'
+            workingDirectory: '$(System.DefaultWorkingDirectory)/dev'
+            backendServiceArm: 'sc_ranjana'
+            backendAzureRmResourceGroupName: 'terraform-state-rg'
+            backendAzureRmStorageAccountName: 'tfdevbackend2025ranjana'
+            backendAzureRmContainerName: 'tfstate'
+            backendAzureRmKey: 'dev.terraform.tfstate'
+        - task: TerraformTask@5
+          inputs:
+            provider: 'azurerm'
+            command: 'validate'
+            workingDirectory: '$(System.DefaultWorkingDirectory)/dev'
 
-steps:
-- task: TerraformInstaller@1
-  inputs:
-    terraformVersion: 'latest'
-
-- task: UseTerraform@0
-  inputs:
-    terraformVersion: $(terraformVersion)
-
-- script: |
-    echo "Initializing Terraform backend..."
-    terraform init \
-      -backend-config="resource_group_name=$(backendResourceGroup)" \
-      -backend-config="storage_account_name=$(storageAccountName)" \
-      -backend-config="container_name=$(containerName)" \
-      -backend-config="key=$(stateKey)"
-
-    echo "Running Terraform apply to output identity..."
-    terraform apply -auto-approve -target=data.azurerm_client_config.current
-
-    echo "Fetching identity output..."
-    terraform output identity_used
-  displayName: 'Terraform Identity Check'
+  - stage: Dev_deploy
+    condition: and(succeeded(), eq(variables['Build.SourceBranch'],'refs/head/main'))
+    jobs:
+      - job: Dev_deploy
+        steps:
+        - task: TerraformTask@5
+          inputs:
+            provider: 'azurerm'
+            command: 'apply'
+            workingDirectory: '$(System.DefaultWorkingDirectory)/dev'
+            commandOptions: '--auto-approve'
+            environmentServiceNameAzureRM: 'sc_ranjana'
+  - stage: Stage_deploy
+    condition: and(succeeded(), eq(variables['Build.SourceBranch'],'refs/head/main'))
+    jobs:
+      - job: Stage_deploy
+        steps:
+        - task: TerraformTask@5
+          inputs:
+            provider: 'azurerm'
+            command: 'init'
+            workingDirectory: '$(System.DefaultWorkingDirectory)/staging'
+            backendServiceArm: 'sc_ranjana'
+            backendAzureRmResourceGroupName: 'terraform-state-rg'
+            backendAzureRmStorageAccountName: 'tfstagebcnk2025ranjana'
+            backendAzureRmContainerName: 'tfstate'
+            backendAzureRmKey: 'stage.terraform.tfstate'
+        - task: TerraformTask@5
+          inputs:
+            provider: 'azurerm'
+            command: 'validate'
+            workingDirectory: '$(System.DefaultWorkingDirectory)/staging'
+        - task: TerraformTask@5
+          inputs:
+            provider: 'azurerm'
+            command: 'apply'
+            workingDirectory: '$(System.DefaultWorkingDirectory)/staging'
+            commandOptions: '--auto-approve'
+            environmentServiceNameAzureRM: 'sc_ranjana'
