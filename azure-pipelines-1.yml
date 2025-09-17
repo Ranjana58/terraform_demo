@@ -35,7 +35,7 @@ stages:
             workingDirectory: '$(System.DefaultWorkingDirectory)/dev'
 
   - stage: Dev_deploy
-    condition: and(succeeded(), eq(variables['Build.SourceBranch'],'refs/head/main'))
+    condition: and(succeeded(), eq(variables['Build.SourceBranch'],'refs/heads/main'))
     jobs:
       - job: Dev_deploy
         steps:
@@ -47,7 +47,7 @@ stages:
             commandOptions: '--auto-approve'
             environmentServiceNameAzureRM: 'sc_ranjana'
   - stage: Stage_deploy
-    condition: and(succeeded(), eq(variables['Build.SourceBranch'],'refs/head/main'))
+    condition: and(succeeded(), eq(variables['Build.SourceBranch'],'refs/heads/main'))
     jobs:
       - job: Stage_deploy
         steps:
