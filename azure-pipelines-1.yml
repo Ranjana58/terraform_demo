@@ -5,7 +5,7 @@ trigger:
      - feature/*
  paths:
    include:
-     - azure-pipelines.yaml
+     - azure-pipelines-1.yaml
 
 pool:
   name: 'default'
