@@ -23,7 +23,7 @@ stages:
             provider: 'azurerm'
             command: 'init'
             workingDirectory: '$(System.DefaultWorkingDirectory)/dev'
-            backendServiceArm: 'Azure subscription 1(ba56fab6-4669-42ba-a3f9-bc7be39f42fd)'
+            backendServiceArm: 'sc_ranjana'
             backendAzureRmResourceGroupName: 'terraform-state-rg'
             backendAzureRmStorageAccountName: 'tfdevbackend2025ranjana'
             backendAzureRmContainerName: 'tfstate'
@@ -45,7 +45,7 @@ stages:
             command: 'apply'
             workingDirectory: '$(System.DefaultWorkingDirectory)/dev'
             commandOptions: '--auto-approve'
-            environmentServiceNameAzureRM: 'Azure subscription 1(ba56fab6-4669-42ba-a3f9-bc7be39f42fd)'
+            environmentServiceNameAzureRM: 'sc_ranjana'
   - stage: Stage_deploy
     condition: and(succeeded(), eq(variables['Build.SourceBranch'],'refs/head/main'))
     jobs:
@@ -56,7 +56,7 @@ stages:
             provider: 'azurerm'
             command: 'init'
             workingDirectory: '$(System.DefaultWorkingDirectory)/staging'
-            backendServiceArm: 'Azure subscription 1(ba56fab6-4669-42ba-a3f9-bc7be39f42fd)'
+            backendServiceArm: 'sc_ranjana'
             backendAzureRmResourceGroupName: 'terraform-state-rg'
             backendAzureRmStorageAccountName: 'tfstagebcnk2025ranjana'
             backendAzureRmContainerName: 'tfstate'
@@ -72,4 +72,4 @@ stages:
             command: 'apply'
             workingDirectory: '$(System.DefaultWorkingDirectory)/staging'
             commandOptions: '--auto-approve'
-            environmentServiceNameAzureRM: 'Azure subscription 1(ba56fab6-4669-42ba-a3f9-bc7be39f42fd)'
+            environmentServiceNameAzureRM: 'sc_ranjana'
