@@ -12,5 +12,5 @@ provider "azurerm" {
 }
 
 provider "azuread" {
-  use_cli   = true
+ 
 }
