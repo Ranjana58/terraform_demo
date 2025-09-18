@@ -21,8 +21,51 @@ stages:
         - task: TerraformInstaller@1
           inputs:
             terraformVersion: 'latest'
+        - task: TerraformTask@5
+          inputs:
+            provider: 'azurerm'
+            command: 'init'
+            workingDirectory: '$(System.DefaultWorkingDirectory)/dev'
+            backendServiceArm: 'sc_ranjana'
+            backendAzureRmResourceGroupName: 'terraform-state-rg'
+            backendAzureRmStorageAccountName: 'tfdevbackend2025ranjana'
+            backendAzureRmContainerName: 'tfstate'
+            backendAzureRmKey: 'dev.terraform.tfstate'
+        - task: TerraformTask@5
+          inputs:
+            provider: 'azurerm'
+            command: 'validate'
+            workingDirectory: '$(System.DefaultWorkingDirectory)/dev'
 
-
+  - stage: Dev_deploy
+    condition: and(succeeded(), eq(variables['Build.SourceBranch'],'refs/heads/main'))
+    jobs:
+      - job: Dev_deploy
+        steps:
+        - task: TerraformInstaller@1
+          inputs:
+            terraformVersion: 'latest'
+        - task: TerraformTask@5
+          inputs:
+            provider: 'azurerm'
+            command: 'init'
+            workingDirectory: '$(System.DefaultWorkingDirectory)/dev'
+            backendServiceArm: 'sc_ranjana'
+            backendAzureRmResourceGroupName: 'terraform-state-rg'
+            backendAzureRmStorageAccountName: 'tfdevbackend2025ranjana'
+            backendAzureRmContainerName: 'tfstate'
+            backendAzureRmKey: 'dev.terraform.tfstate'
+        
+        - task: TerraformTask@5
+          inputs:
+            provider: 'azurerm'
+            command: 'apply'
+            workingDirectory: '$(System.DefaultWorkingDirectory)/dev'
+            commandOptions: '--auto-approve'
+            environmentServiceNameAzureRM: 'sc_ranjana'
+  - stage: Stage_deploy
+    condition: and(succeeded(), eq(variables['Build.SourceBranch'],'refs/heads/main'))
+    jobs:
       - job: Stage_deploy
         steps:
         - task: TerraformTask@5
@@ -40,9 +83,6 @@ stages:
             provider: 'azurerm'
             command: 'validate'
             workingDirectory: '$(System.DefaultWorkingDirectory)/staging'
-        - task: TerraformInstaller@1
-          inputs:
-            terraformVersion: 'latest'
         - task: TerraformTask@5
           inputs:
             provider: 'azurerm'
