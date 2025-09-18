@@ -7,8 +7,8 @@ trigger:
    include:
      - azure-pipelines-1.yaml
 
-#variables:
-#  - group: TerraformAuth
+variables:
+  - group: TerraformAuth
 
 pool:
   name: 'default'
