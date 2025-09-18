@@ -27,6 +27,5 @@ provider "azurerm" {
   }
 }
 provider "azuread" {
-  tenant_id = "8331e2cb-76ce-40cf-8301-e9d0419ce417"
 
 }
