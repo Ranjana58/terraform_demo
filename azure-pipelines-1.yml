@@ -34,7 +34,7 @@ stages:
             provider: 'azurerm'
             command: 'init'
             workingDirectory: '$(System.DefaultWorkingDirectory)/dev'
-            backendServiceArm: 'sc_ranjana'
+            backendServiceArm: 'Azure subscription 1(ba56fab6-4669-42ba-a3f9-bc7be39f42fd)'
             backendAzureRmResourceGroupName: 'terraform-state-rg'
             backendAzureRmStorageAccountName: 'tfdevbackend2025ranjana'
             backendAzureRmContainerName: 'tfstate'
@@ -58,7 +58,7 @@ stages:
             provider: 'azurerm'
             command: 'init'
             workingDirectory: '$(System.DefaultWorkingDirectory)/dev'
-            backendServiceArm: 'sc_ranjana'
+            backendServiceArm: 'Azure subscription 1(ba56fab6-4669-42ba-a3f9-bc7be39f42fd)'
             backendAzureRmResourceGroupName: 'terraform-state-rg'
             backendAzureRmStorageAccountName: 'tfdevbackend2025ranjana'
             backendAzureRmContainerName: 'tfstate'
@@ -70,7 +70,7 @@ stages:
             command: 'apply'
             workingDirectory: '$(System.DefaultWorkingDirectory)/dev'
             commandOptions: '--auto-approve'
-            environmentServiceNameAzureRM: 'sc_ranjana'
+            environmentServiceNameAzureRM: 'Azure subscription 1(ba56fab6-4669-42ba-a3f9-bc7be39f42fd)'
   - stage: Stage_deploy
     condition: and(succeeded(), eq(variables['Build.SourceBranch'],'refs/heads/main'))
     jobs:
@@ -81,7 +81,7 @@ stages:
             provider: 'azurerm'
             command: 'init'
             workingDirectory: '$(System.DefaultWorkingDirectory)/staging'
-            backendServiceArm: 'sc_ranjana'
+            backendServiceArm: 'Azure subscription 1(ba56fab6-4669-42ba-a3f9-bc7be39f42fd)'
             backendAzureRmResourceGroupName: 'terraform-state-rg'
             backendAzureRmStorageAccountName: 'tfstagebcnk2025ranjana'
             backendAzureRmContainerName: 'tfstate'
@@ -97,4 +97,4 @@ stages:
             command: 'apply'
             workingDirectory: '$(System.DefaultWorkingDirectory)/staging'
             commandOptions: '--auto-approve'
-            environmentServiceNameAzureRM: 'sc_ranjana'
+            environmentServiceNameAzureRM: 'Azure subscription 1(ba56fab6-4669-42ba-a3f9-bc7be39f42fd)'
