@@ -1,6 +1,6 @@
 rgname                 = "stage-ranjana-rg"
 service_principal_name = "stage-ranjana-spn"
-keyvault_name          = "stage-ranjana-kv-101"
+keyvault_name          = "stage-ranjana-kv-134"
 SUB_ID = "ba56fab6-4669-42ba-a3f9-bc7be39f42fd"
 node_pool_name = "stagenp"
 cluster_name = "stage-ranjana-cluster"
