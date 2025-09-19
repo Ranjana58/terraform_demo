@@ -47,7 +47,7 @@ module "keyvault" {
   service_principal_tenant_id = module.ServicePrincipal.service_principal_tenant_id
 
   depends_on = [
-    module.ServicePrincipal
+    azurerm_role_assignment.rolekv
   ]
 }
 
