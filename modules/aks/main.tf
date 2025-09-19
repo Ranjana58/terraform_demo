@@ -19,7 +19,7 @@ resource "azurerm_kubernetes_cluster" "aks-cluster" {
   
   default_node_pool {
     name       = var.node_pool_name
-    vm_size    = "B2pls_v2"
+    vm_size    = "standard_a2_v2"
     auto_scaling_enabled = true
     max_count            = 3
     min_count            = 1
