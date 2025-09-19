@@ -58,6 +58,7 @@ stages:
             provider: 'azurerm'
             command: 'init'
             workingDirectory: '$(System.DefaultWorkingDirectory)/dev'
+            backendAzureRmUseEntraIdForAuthentication: false
             backendServiceArm: 'Azure subscription 1(ba56fab6-4669-42ba-a3f9-bc7be39f42fd)'
             backendAzureRmResourceGroupName: 'terraform-state-rg'
             backendAzureRmStorageAccountName: 'tfdevbackend2025ranjana'
@@ -81,6 +82,7 @@ stages:
             provider: 'azurerm'
             command: 'init'
             workingDirectory: '$(System.DefaultWorkingDirectory)/staging'
+            backendAzureRmUseEntraIdForAuthentication: false
             backendServiceArm: 'Azure subscription 1(ba56fab6-4669-42ba-a3f9-bc7be39f42fd)'
             backendAzureRmResourceGroupName: 'terraform-state-rg'
             backendAzureRmStorageAccountName: 'tfstagebcnk2025ranjana'
