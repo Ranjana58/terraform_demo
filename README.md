@@ -18,7 +18,8 @@ All core architecture and module design were inspired by their repository:(https
 I’ve customized the setup to include:
 - Multi-environment support (`dev`, `staging`)
 - Azure Pipelines integration
-- Additional scripting for automation
+- Azure pipeline for storage automation for tf backend storage
+- Self hosted agent for pipeline deployment
 - README and documentation enhancements
 
 > All modifications are documented and ethically attributed. If you’re the original author and would like changes or clarification, feel free to reach out.
